@@ -1,1 +1,25 @@
 @import "tailwindcss";
+
+@theme {
+  --color-dark: #0E0F0C;
+  --color-green: #9FE870;
+  --color-light: #E8EBE6;
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+  --max-width-container: 1200px;
+  
+}
+
+/* Global styles for the entire website */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: #0E0F0C;
+  color: white;
+  font-family: "Manrope", sans-serif;
+  
+}
