@@ -1,6 +1,9 @@
 import { createBrowserRouter } from "react-router-dom";
 import Home from "./pages/public/Home";
 import App from "./App";
+import Login from "./pages/auth/Login";
+import ForgotPassword from "./pages/public/ForgotPassword";
+import CreateAccount from "./pages/auth/CreateAccount";
 
 const router = createBrowserRouter([
   {
@@ -34,6 +37,17 @@ const router = createBrowserRouter([
       {
         path: "contact",
         element: <h1>Contact</h1>,
+      },
+      {
+        path: "login",
+        element: <Login />,
+      },
+      { 
+        path: "forgot-password", element: <ForgotPassword /> 
+      },
+      {
+        path: "register",
+        element: <CreateAccount />,
       },
     ],
   },
