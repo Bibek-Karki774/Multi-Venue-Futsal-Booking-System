@@ -204,70 +204,10 @@ const CreateAccount = () => {
               error={errors.venuePhone?.[0]}
             />
 
-            <div className="mb-4">
-              <label
-                htmlFor="venueDesc"
-                className="mb-1.5 block text-sm font-bold"
-              >
-                Short description
-              </label>
-              <textarea
-                id="venueDesc"
-                name="venueDescription"
-                rows={3}
-                value={formData.venueDescription}
-                onChange={handleChange}
-                placeholder="Tell players about your venue, e.g. full-size 5-a-side turf, floodlights, changing rooms and parking"
-                className="min-h-11 w-full rounded-xl border border-[rgba(255,255,255,0.34)] bg-dark px-4 py-3 text-[15px] text-[#EFE9DE] placeholder:text-[#A1A1A6] focus:outline-2 focus:outline-green focus:outline-offset-1"
-              />
-              {errors.venueDescription && (
-                <p className="mt-[5px] text-[13px] font-bold text-[#FF8A8A]">
-                  {errors.venueDescription[0]}
-                </p>
-              )}
-            </div>
+        
 
-            <div className="mb-4">
-              <p className="mb-1.5 block text-sm font-bold">Venue photos</p>
-              <label
-                htmlFor="venuePhotos"
-                className="flex cursor-pointer flex-col items-center gap-1.5 rounded-2xl border-[1.5px] border-dashed border-[rgba(255,255,255,0.34)] px-4 py-[22px] text-center text-[#C9C4B8] transition-colors hover:border-green hover:bg-[#26241F]"
-              >
-                <Upload className="h-[26px] w-[26px] text-green" />
-                <b className="text-[15px] text-[#EFE9DE]">
-                  Add photos of your venue
-                </b>
-                <small className="text-[12.5px] text-[#A1A1A6]">
-                  At least one photo of your turf or venue. You can add max five
-                  photos.
-                </small>
-              </label>
-              <input
-                id="venuePhotos"
-                ref={photoInputRef}
-                type="file"
-                accept="image/*"
-                multiple
-                onChange={(e) => setPhotos()}
-                className="hidden"
-              />
-              {photos.length > 0 && (
-                <div className="mt-[10px] flex items-center gap-[10px] rounded-xl bg-[#26241F] px-[14px] py-[10px] text-sm font-semibold">
-                  <button
-                    type="button"
-                    onClick={clearPhotos}
-                    className="ml-auto min-h-9 flex-none px-1.5 py-1 text-[13.5px] font-bold text-[#FF8A8A]"
-                  >
-                    Remove
-                  </button>
-                </div>
-              )}
-              {errors.photos && (
-                <p className="mt-[5px] text-[13px] font-bold text-[#FF8A8A]">
-                  {errors.photos[0]}
-                </p>
-              )}
-            </div>
+      
+            
 
             <div className="mb-4">
               <p className="mb-1.5 block text-sm font-bold">Proof document </p>

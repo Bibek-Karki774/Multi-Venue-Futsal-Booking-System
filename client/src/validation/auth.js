@@ -24,10 +24,6 @@ export const ownerRegisterSchema = z.object({
   venueCity: z.string().min(2, "Please add the city."),
   venuePhone: z.string().regex(/^\d{9,10}$/, "Enter a valid contact number."),
   venueDescription: z.string().min(10, "Add a short description of your venue."),
-  photos: z
-    .array(z.instanceof(File))
-    .min(1, "Please add at least one photo of your venue.")
-    .max(5, "You can add up to 5 photos."),
   document: z.instanceof(File, {
   message: "Please add one proof document.",
 }),
