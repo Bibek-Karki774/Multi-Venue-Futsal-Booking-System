@@ -26,3 +26,24 @@ body {
   font-family: "Manrope", sans-serif;
   
 }
+
+::selection {
+  background: #9FE870;
+  color: #0E0F0C;
+}
+
+
+/* Css for React Day Picker */
+
+.rdp-root {
+  --rdp-accent-color: #9FE870;
+  color: white;
+}
+.rdp-selected .rdp-day_button {
+  background: #9FE870;
+  border-color: #9FE870;
+  color: #0E0F0C;
+}
+.rdp-disabled {
+  opacity: 0.4;
+}

@@ -38,6 +38,130 @@ export const openMatches = [
 ];
 
 
+export const allMatches = [
+  {
+    id: 1,
+    venue: "Dhuku Futsal Hub",
+    area: "Balaju, Kathmandu",
+    day: "Today",
+    dayKey: "tonight",
+    time: "6:00 to 7:00 PM",
+    host: "Sagar",
+    filled: 7,
+    players: 10,
+    perPlayer: 160,
+  },
+  {
+    id: 2,
+    venue: "Pulchowk Sports House",
+    area: "Pulchowk, Lalitpur",
+    day: "Today",
+    dayKey: "tonight",
+    time: "7:00 to 8:00 PM",
+    host: "Prerana",
+    filled: 8,
+    players: 10,
+    perPlayer: 150,
+  },
+  {
+    id: 3,
+    venue: "Lakeside Futsal Pokhara",
+    area: "Lakeside, Pokhara",
+    day: "Tomorrow",
+    dayKey: "tomorrow",
+    time: "5:00 to 6:00 PM",
+    host: "Bibash",
+    filled: 5,
+    players: 10,
+    perPlayer: 120,
+  },
+  {
+    id: 4,
+    venue: "GoalStar Arena",
+    area: "Samakhusi, Kathmandu",
+    day: "Tomorrow",
+    dayKey: "tomorrow",
+    time: "8:00 to 9:00 PM",
+    host: "Anish",
+    filled: 9,
+    players: 10,
+    perPlayer: 150,
+  },
+  {
+    id: 5,
+    venue: "Jhamel Futsal Park",
+    area: "Jhamsikhel, Lalitpur",
+    day: "In 2 days",
+    dayKey: "weekend",
+    time: "6:00 to 7:00 PM",
+    host: "Rojina",
+    filled: 4,
+    players: 10,
+    perPlayer: 130,
+  },
+  {
+    id: 6,
+    venue: "Bhaktapur Turf House",
+    area: "Suryabinayak, Bhaktapur",
+    day: "In 2 days",
+    dayKey: "weekend",
+    time: "4:00 to 5:00 PM",
+    host: "Nima",
+    filled: 6,
+    players: 10,
+    perPlayer: 100,
+  },
+  {
+    id: 7,
+    venue: "Thamel Kick-Off",
+    area: "Thamel, Kathmandu",
+    day: "In 3 days",
+    dayKey: "weekend",
+    time: "6:00 to 7:00 PM",
+    host: "Kiran",
+    filled: 5,
+    players: 8,
+    perPlayer: 250,
+  },
+  {
+    id: 8,
+    venue: "Dhuku Futsal Hub",
+    area: "Balaju, Kathmandu",
+    day: "Today",
+    dayKey: "tonight",
+    time: "8:00 to 9:00 PM",
+    host: "Sujan",
+    filled: 10,
+    players: 10,
+    perPlayer: 140,
+  },
+  {
+    id: 9,
+    venue: "Narayani Futsal, Chitwan",
+    area: "Bharatpur, Chitwan",
+    day: "Tomorrow",
+    dayKey: "tomorrow",
+    time: "6:00 to 7:00 PM",
+    host: "Dipesh",
+    filled: 6,
+    players: 10,
+    perPlayer: 90,
+  },
+  {
+    id: 10,
+    venue: "Butwal Futsal Arena",
+    area: "Milanchowk, Butwal",
+    day: "In 2 days",
+    dayKey: "weekend",
+    time: "7:00 to 8:00 PM",
+    host: "Sandip",
+    filled: 5,
+    players: 10,
+    perPlayer: 80,
+  },
+];
+
+
 const MatchCard = ({match}) => {
 const spotLeft = match.players - match.filled;
   return (
@@ -46,7 +170,7 @@ const spotLeft = match.players - match.filled;
         <img
           src={heroImg}
           alt={match.venue}
-          className="h-[150px] w-full object-cover"
+          className="h-[150px] w-full object-cover hover:scale-105 transition-transform duration-300"
         />
       </div>
 
@@ -75,7 +199,7 @@ const spotLeft = match.players - match.filled;
       <div className="mt-auto flex items-start justify-between gap-3 border-t border-white/[0.08] pt-4">
         <div className="text-[12.5px] leading-[1.35] text-[#A1A1A6]">
           <b className="block text-[26px] font-semibold leading-[1.1] text-[#EFE9DE]">
-            रू {match.perPlayer}
+            Rs. {match.perPlayer}
           </b>
           per player
         </div>

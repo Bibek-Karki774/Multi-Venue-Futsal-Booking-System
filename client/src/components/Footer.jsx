@@ -45,7 +45,7 @@ const columns = [
 
 const Footer = () => {
   return (
-    <footer className="border-t-4 border-green bg-dark text-[#B9BBA9]">
+    <footer className="border-t-4 border-green bg-dark text-[#B9BBA9] ">
       <div className="mx-auto max-w-container px-5 py-12 md:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           <div>

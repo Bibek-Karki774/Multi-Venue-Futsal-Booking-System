@@ -4,6 +4,12 @@ import App from "./App";
 import Login from "./pages/auth/Login";
 import ForgotPassword from "./pages/public/ForgotPassword";
 import CreateAccount from "./pages/auth/CreateAccount";
+import Venue from "../src/pages/public/Venue"
+import OpenMatches from "../src/pages/public/OpenMatches"
+import Slot from "../src/pages/public/Slot"
+import Gallery from "./pages/public/Gallery";
+import About from "./pages/public/About";
+import Contact from "./pages/public/Contact";
 
 const router = createBrowserRouter([
   {
@@ -16,27 +22,27 @@ const router = createBrowserRouter([
       },
       {
         path: "venues",
-        element: <h1>Venues</h1>,
+        element: <Venue/>,
       },
       {
         path: "matches",
-        element: <h1>Open Matches</h1>,
+        element: <OpenMatches />
       },
       {
         path: "slots",
-        element: <h1>Slots</h1>,
+        element: <Slot/>
       },
       {
         path: "gallery",
-        element: <h1>Gallery</h1>,
+        element: <Gallery />,
       },
       {
         path: "about",
-        element: <h1>About</h1>,
+        element: <About />
       },
       {
         path: "contact",
-        element: <h1>Contact</h1>,
+        element: <Contact />
       },
       {
         path: "login",

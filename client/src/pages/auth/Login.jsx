@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link} from "react-router-dom";
 import { useAuth } from "../../store/auth";
+import { toast } from "react-toastify";
+import { loginUser } from "../../api/auth";
 import { loginSchema } from "../../validation/auth";
 
 function Login() {
@@ -10,18 +12,22 @@ function Login() {
   const [showNotice, setShowNotice] = useState(false);
   const { login } = useAuth();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const result = loginSchema.safeParse({ email, password });
-    if (!result.success) {
-      setErrors(result.error.flatten().fieldErrors);
-      setShowNotice(false);
-      return;
-    }
-    setErrors({});
-    login({ email, role: "player" });
-    setShowNotice(true);
-  };
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+  const result = loginSchema.safeParse({ email, password });
+  if (!result.success) {
+    setErrors(result.error.flatten().fieldErrors);
+    return;
+  }
+  setErrors({});
+
+  try {
+    const res = await loginUser({ email, password });
+    toast.success("Welcome back, " + res.data.user.fullName);
+  } catch (err) {
+    toast.error(err.response?.data?.message || "Login failed. Try again.");
+  }
+};
 
   return (
     <div className="mx-auto max-w-container px-5 pt-10 pb-2 md:px-8">

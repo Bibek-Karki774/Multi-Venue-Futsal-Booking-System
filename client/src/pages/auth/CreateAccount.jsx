@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { Upload } from "lucide-react";
 import { useAuth } from "../../store/auth";
 import InputField from "../../components/ui/InputField";
+import { toast } from "react-toastify";
+import { registerUser } from "../../api/auth";
 import { ownerRegisterSchema, registerSchema } from "../../validation/auth";
 
 const CreateAccount = () => {
@@ -22,7 +24,6 @@ const CreateAccount = () => {
   const [photos, setPhotos] = useState([]);
   const [document, setDocument] = useState(null);
   const [errors, setErrors] = useState({});
-  const [showNotice, setShowNotice] = useState(false);
   const { login } = useAuth();
   const photoInputRef = useRef(null);
   const docInputRef = useRef(null);
@@ -36,12 +37,11 @@ const CreateAccount = () => {
 
   const clearDocument = () => {};
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (formData.password !== formData.confirmPassword) {
       setErrors({ confirmPassword: ["Passwords do not match."] });
-      setShowNotice(false);
       return;
     }
 
@@ -54,12 +54,23 @@ const CreateAccount = () => {
     });
     if (!result.success) {
       setErrors(result.error.flatten().fieldErrors);
-      setShowNotice(false);
+
       return;
     }
     setErrors({});
-    login({ name: formData.name, email: formData.email, role: formData.role });
-    setShowNotice(true);
+
+    try {
+  await registerUser({
+    fullName: formData.name,
+    email: formData.email,
+    phone: formData.phone,
+    password: formData.password,
+    role: formData.role === "owner" ? "venueOwner" : "player",
+  });
+  toast.success("Account created successfully!");
+} catch (err) {
+  toast.error(err.response?.data?.message || "Registration failed. Try again.");
+}
   };
 
   const roleOpt = (active) =>
@@ -204,11 +215,6 @@ const CreateAccount = () => {
               error={errors.venuePhone?.[0]}
             />
 
-        
-
-      
-            
-
             <div className="mb-4">
               <p className="mb-1.5 block text-sm font-bold">Proof document </p>
               <label
@@ -251,7 +257,6 @@ const CreateAccount = () => {
                   </button>
                 </div>
               )}
-             
             </div>
           </>
         )}
@@ -284,14 +289,6 @@ const CreateAccount = () => {
         >
           Create account
         </button>
-
-        {showNotice && (
-          <div className="mt-4 rounded-2xl border border-[rgba(255,255,255,0.14)] border-l-4 border-l-green bg-[#1B1A17] px-4 py-[14px] text-[14.5px] text-[#EFE9DE]">
-            {formData.role === "owner"
-              ? "Thank you! Your venue details have been submitted. We'll review them before your venue goes live."
-              : "Thank you! Your account has been created. You can now log in and book your slots."}
-          </div>
-        )}
 
         <p className="mt-[18px] text-center text-[14.5px]">
           Already have an account?{" "}

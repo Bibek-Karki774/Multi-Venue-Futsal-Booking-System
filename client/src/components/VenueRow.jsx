@@ -30,6 +30,100 @@ export const featuredVenues = [
   },
 ];
 
+
+export const allVenues = [
+  {
+    id: "dhuku",
+    name: "Dhuku Futsal Hub",
+    area: "Balaju, Kathmandu",
+    city: "Kathmandu",
+    hours: "6 AM to 10 PM",
+    price: "1,200",
+    desc: "FIFA size turf under a high steel roof. Floodlights and a cafe on site.",
+    tags: ["Floodlights", "Changing rooms", "Cafe", "Parking for 20 bikes"],
+  },
+  {
+    id: "samakhusi",
+    name: "GoalStar Arena",
+    area: "Samakhusi, Kathmandu",
+    city: "Kathmandu",
+    hours: "6 AM to 11 PM",
+    price: "1,000",
+    desc: "A big, fast pitch behind Samakhusi chowk. Viewing deck for friends.",
+    tags: ["Floodlights", "Viewing deck", "Showers", "Drinks counter"],
+  },
+  {
+    id: "thamel",
+    name: "Thamel Kick-Off",
+    area: "Thamel, Kathmandu",
+    city: "Kathmandu",
+    hours: "7 AM to 10 PM",
+    price: "1,500",
+    desc: "Rooftop pitch above Thamel with valley views. Booked out most Fridays.",
+    tags: ["Rooftop pitch", "Valley view", "Lockers", "Music system"],
+  },
+  {
+    id: "pulchowk",
+    name: "Pulchowk Sports House",
+    area: "Pulchowk, Lalitpur",
+    city: "Lalitpur",
+    hours: "5 AM to 10 PM",
+    price: "1,100",
+    desc: "Lalitpur's best kept venue. Clean lines and a handwritten league wall.",
+    tags: ["Floodlights", "League wall", "Showers", "Cycle parking"],
+  },
+  {
+    id: "jhamsikhel",
+    name: "Jhamel Futsal Park",
+    area: "Jhamsikhel, Lalitpur",
+    city: "Lalitpur",
+    hours: "6 AM to 10 PM",
+    price: "900",
+    desc: "Friendly 5 a side hangout near Jhamsikhel cafes. Great for first timers.",
+    tags: ["Floodlights", "Bibs provided", "Seating for 30", "Nearby cafes"],
+  },
+  {
+    id: "lakeside",
+    name: "Lakeside Futsal Pokhara",
+    area: "Lakeside, Pokhara",
+    city: "Pokhara",
+    hours: "6 AM to 10 PM",
+    price: "800",
+    desc: "Play with Machhapuchhre behind the goal, two minutes from the lake.",
+    tags: ["Floodlights", "Lake view", "Spectator bank", "Drinks & snacks"],
+  },
+  {
+    id: "suryabinayak",
+    name: "Bhaktapur Turf House",
+    area: "Suryabinayak, Bhaktapur",
+    city: "Bhaktapur",
+    hours: "6 AM to 9 PM",
+    price: "700",
+    desc: "Big, breezy and cheaper than the valley core. Popular with school teams.",
+    tags: ["Floodlights", "Team training slots", "Parking", "Water & towels"],
+  },
+  {
+    id: "bharatpur",
+    name: "Narayani Futsal, Chitwan",
+    area: "Bharatpur, Chitwan",
+    city: "Chitwan",
+    hours: "6 AM to 10 PM",
+    price: "600",
+    desc: "Chitwan's first venue on Maidan. Fans on full, ice water on tap.",
+    tags: ["Fans & cooling", "Ice water", "Changing room", "Seating"],
+  },
+  {
+    id: "butwal",
+    name: "Butwal Futsal Arena",
+    area: "Milanchowk, Butwal",
+    city: "Butwal",
+    hours: "6 AM to 10 PM",
+    price: "500",
+    desc: "Butwal's busy evening venue near Milanchowk. Quick games, cold drinks after.",
+    tags: ["Floodlights", "Changing rooms", "Drinks counter", "Bike parking"],
+  },
+];
+
 const VenueRow = ({ venue, index }) => {
   return (
     <Link
@@ -68,7 +162,7 @@ const VenueRow = ({ venue, index }) => {
        <span className="mt-[14px] md:mt-0.5 md:min-w-[150px] md:text-right">
         <span className="block text-[13px] font-semibold text-[#A1A1A6]">Open {venue.hours}</span>
         <span className="block font-display text-[32px] font-extrabold leading-[1.1] text-[#EFE9DE]">
-          रू {venue.price}
+          Rs. {venue.price}
         </span>
         <span className="text-[13px] text-[#A1A1A6]">per hour</span>
       </span>
