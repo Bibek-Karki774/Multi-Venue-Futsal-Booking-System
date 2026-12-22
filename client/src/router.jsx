@@ -10,6 +10,8 @@ import Slot from "../src/pages/public/Slot"
 import Gallery from "./pages/public/Gallery";
 import About from "./pages/public/About";
 import Contact from "./pages/public/Contact";
+import Member from "./pages/member/Member";
+import Owner from "./pages/owner/Owner";  
 
 const router = createBrowserRouter([
   {
@@ -55,6 +57,9 @@ const router = createBrowserRouter([
         path: "register",
         element: <CreateAccount />,
       },
+      { path: "member", element: <Member /> },
+      { path: "owner", element: <Owner /> },
+      
     ],
   },
 ]);

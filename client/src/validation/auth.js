@@ -23,7 +23,6 @@ export const ownerRegisterSchema = z.object({
   venueAddress: z.string().min(4, "Please add the venue address."),
   venueCity: z.string().min(2, "Please add the city."),
   venuePhone: z.string().regex(/^\d{9,10}$/, "Enter a valid contact number."),
-  venueDescription: z.string().min(10, "Add a short description of your venue."),
   document: z.instanceof(File, {
   message: "Please add one proof document.",
 }),

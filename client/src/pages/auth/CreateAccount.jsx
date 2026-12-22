@@ -19,7 +19,6 @@ const CreateAccount = () => {
     venueAddress: "",
     venueCity: "",
     venuePhone: "",
-    venueDescription: "",
   });
   const [photos, setPhotos] = useState([]);
   const [document, setDocument] = useState(null);
@@ -32,8 +31,6 @@ const CreateAccount = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
-
-  const clearPhotos = () => {};
 
   const clearDocument = () => {};
 
@@ -60,17 +57,27 @@ const CreateAccount = () => {
     setErrors({});
 
     try {
-  await registerUser({
-    fullName: formData.name,
-    email: formData.email,
-    phone: formData.phone,
-    password: formData.password,
-    role: formData.role === "owner" ? "venueOwner" : "player",
-  });
-  toast.success("Account created successfully!");
-} catch (err) {
-  toast.error(err.response?.data?.message || "Registration failed. Try again.");
-}
+      const data = new FormData();
+      data.append("fullName", formData.name);
+      data.append("email", formData.email);
+      data.append("phone", formData.phone);
+      data.append("password", formData.password);
+      data.append("role", formData.role === "owner" ? "venueOwner" : "player");
+      if (formData.role === "owner") {
+        data.append("venueName", formData.venueName);
+        data.append("venueAddress", formData.venueAddress);
+        data.append("venueCity", formData.venueCity);
+        data.append("venuePhone", formData.venuePhone);
+      }
+      if (document) data.append("document", document);
+
+      await registerUser(data);
+      toast.success("Account created successfully!");
+    } catch (err) {
+      toast.error(
+        err.response?.data?.message || "Registration failed. Try again.",
+      );
+    }
   };
 
   const roleOpt = (active) =>
@@ -234,7 +241,7 @@ const CreateAccount = () => {
                 ref={docInputRef}
                 type="file"
                 accept="image/*,.pdf"
-                onChange={(e) => setDocument()}
+                onChange={(e) => setDocument(e.target.files[0])}
                 className="hidden"
               />
               {errors.document && (
@@ -247,11 +254,23 @@ const CreateAccount = () => {
               </p>
 
               {document && (
-                <div className="mt-[10px] flex items-center gap-[10px] rounded-xl bg-[#26241F] px-[14px] py-[10px] text-sm font-semibold">
+                <div className="mt-[10px] rounded-xl bg-[#26241F] px-[14px] py-[10px] text-sm">
+                  {document.type.startsWith("image/") ? (
+                    <img
+                      src={URL.createObjectURL(document)}
+                      alt="Proof document"
+                      className="mb-2 max-h-40 rounded-lg object-cover"
+                    />
+                  ) : (
+                    <p className="font-bold">PDF selected</p>
+                  )}
+                  <p className="text-white/70">
+                    {document.name} ({Math.round(document.size / 1024)} KB)
+                  </p>
                   <button
                     type="button"
-                    onClick={clearDocument}
-                    className="ml-auto min-h-9 flex-none px-1.5 py-1 text-[13.5px] font-bold text-[#FF8A8A]"
+                    onClick={() => setDocument(null)}
+                    className="mt-1 text-[13.5px] font-bold text-[#FF8A8A]"
                   >
                     Remove
                   </button>

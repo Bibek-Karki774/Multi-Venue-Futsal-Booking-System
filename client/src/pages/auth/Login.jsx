@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link} from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../store/auth";
 import { toast } from "react-toastify";
 import { loginUser } from "../../api/auth";
@@ -11,23 +11,31 @@ function Login() {
   const [errors, setErrors] = useState({});
   const [showNotice, setShowNotice] = useState(false);
   const { login } = useAuth();
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
-  const result = loginSchema.safeParse({ email, password });
-  if (!result.success) {
-    setErrors(result.error.flatten().fieldErrors);
-    return;
-  }
-  setErrors({});
+    e.preventDefault();
+    const result = loginSchema.safeParse({ email, password });
+    if (!result.success) {
+      setErrors(result.error.flatten().fieldErrors);
+      return;
+    }
+    setErrors({});
 
-  try {
-    const res = await loginUser({ email, password });
-    toast.success("Welcome back, " + res.data.user.fullName);
-  } catch (err) {
-    toast.error(err.response?.data?.message || "Login failed. Try again.");
-  }
-};
+    try {
+      const res = await loginUser({ email, password });
+      login(res.data.user);
+      toast.success("Welcome back, " + res.data.user.fullName);
+      if (res.data.user.role === "venueOwner") {
+        toast.info("Your venue is pending approval.");
+        navigate("/owner");
+      } else {
+        navigate("/member");
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || "Login failed. Try again.");
+    }
+  };
 
   return (
     <div className="mx-auto max-w-container px-5 pt-10 pb-2 md:px-8">
